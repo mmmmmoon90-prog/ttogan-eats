@@ -786,6 +786,14 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:
 .addr{display:flex;gap:8px;align-items:center;color:var(--muted)}
 .addr span{flex:1;min-width:0}
 .addr button{flex:none;border:1px solid var(--line);background:none;border-radius:8px;padding:3px 8px;font-size:12px;cursor:pointer}
+.cpe{display:flex;gap:10px;align-items:center;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none}
+.cpe img{width:52px;height:52px;border-radius:9px;object-fit:cover;flex:none;background:#fff}
+.cpe span{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.cpe b{font-size:13.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cpe small{font-size:12px;color:var(--muted)}
+.cpe i{font-style:normal;font-size:20px;color:var(--muted);flex:none}
+.leaflet-container .pop a.cpe{color:var(--ink)}
+.cpe-note{margin:6px 0 0;font-size:11px;line-height:1.5;color:var(--muted)}
 .mine{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
 .visit{font-weight:700;font-size:14px;width:100%;border-radius:12px;padding:11px;cursor:pointer;border:1.5px solid var(--ok);background:transparent;color:var(--ok)}
 .visit.on{background:var(--ok);color:#fff}
@@ -1036,6 +1044,13 @@ async function copyText(t) {
   try { await navigator.clipboard.writeText(t); toast("주소를 복사했어요"); }
   catch (e) { toast("복사하지 못했어요. 주소를 길게 눌러 복사하세요"); }
 }
+const CPE = {"k20194225": [{"t": "일산 칼국수 (냉동) 1.2kg", "u": "jtjmKgn9PM", "i": "thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/jrfxe7is/4e4f2d3aa8b64a2faa4b362163e4ba6c.jpg", "r": 4, "c": 54}], "k46094792": [{"t": "1.5닭갈비 춘천닭갈비 300g × 2팩 (냉장)", "u": "jtjqmE5ZHE", "i": "t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/1cd4/88939b7ae3acf8702708ab136a71f07398eadcf035a8daa978e715553686.jpg", "r": 5, "c": 193}], "k491491460": [{"t": "범표어묵 봉어묵·상보어묵 800g × 3", "u": "jtjsCYyDts", "i": "thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d1de/bc4fb8ffbc38ca15685dc85641cbffbd999f53ba04937173987c53af04d8.png", "r": 4.5, "c": 6501}], "k1492586965": [{"t": "간재미 회무침 밀키트 1.1kg (야채 포함)", "u": "jtjvxmbtq8", "i": "thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d9b7/68844ce7fdae702b458d357ff1ce75a5858b9bfa60552fddc21328487e2b.png", "r": 4, "c": 413}, {"t": "숙성회 밀치(가숭어) 1kg + 초장", "u": "jtjv4nEoeW", "i": "thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/330e/7f44f974e23db8f6c8be7335af09a08b8578bd4040887d80bd0c67825dff.png", "r": 5, "c": 60}], "k7943585": [{"t": "서울곱창 250g", "u": "jtjwCqllSe", "i": "t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/c1a2/6b8221297109175757ea958cc123ef9b78dacd59a5c0594a075acc555742.png", "r": 0, "c": 0}], "k9089301": [{"t": "상국이네 떡볶이 쌀떡 (냉동) 627g", "u": "jtjxELTu20", "i": "thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/4265760118848486-5b6028dc-44ed-4731-b99c-20233bc33aef.jpg", "r": 4.5, "c": 667}], "k20201850": [{"t": "양산왕돼지국밥 국밥 밀키트 1kg × 3", "u": "jtjyce5zum", "i": "thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/5cf7/361c049612eb4b7df5116742dcc029283ac5042709585088c6f49cb8fd43.png", "r": 5, "c": 1}], "k8149130": [{"t": "해운대암소갈비집 뼈없는 갈비탕 (냉동) 800g", "u": "jtjyJmLpy8", "i": "thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/c0c6/178670c84be41f04c3279e73cbb067c0fd38d733b59d7f2dd6bd4a833945.jpg", "r": 5, "c": 101}], "k14737337": [{"t": "갈현동 할머니 떡볶이 밀떡 (냉동) 580g", "u": "jtjzNIrNGS", "i": "thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1254664083293677-16c37513-cb9d-45ea-a218-59aa54d68c3d.jpg", "r": 4.5, "c": 78}], "k83054413": [{"t": "피코크 대박각 고추 간짜장 (냉동)", "u": "jtjAlkc7yu", "i": "thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/dff0/df518bd1264086ae1e97566197d83f0c5ed6f9b4d893729b4845f76356d9.jpg", "r": 4, "c": 11}]};
+function cpeHTML(p) {
+  const ps = CPE[p.key];
+  if (!ps) return "";
+  const rows = ps.map(x => `<a class="cpe" href="https://link.coupang.com/a/${esc(x.u)}" target="_blank" rel="sponsored noopener"><img src="https://${esc(x.i)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>${esc(x.t)}</b>${x.c ? `<small>★ ${Number(x.r).toFixed(1)} · 리뷰 ${x.c.toLocaleString()}</small>` : `<small>쿠팡에서 보기</small>`}</span><i>›</i></a>`).join("");
+  return `<div class="sec cpes"><b>📦 택배로 시켜먹기</b>${rows}<p class="cpe-note">이 가게 이름으로 쿠팡에서 파는 상품이에요. 가격·재고는 쿠팡에서 확인하세요.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>`;
+}
 function detail(p) {
   const m = mineOf(p), L_ = links(p);
   const vids = (p.videos || []).map((v, i) => `<a href="${esc(v)}" target="_blank" rel="noopener">▶ 영상${p.videos.length > 1 ? " " + (i + 1) : ""}</a>`).join("");
@@ -1051,6 +1066,7 @@ function detail(p) {
       <a class="act" href="${esc(L_.naver)}" target="_blank" rel="noopener"><span>🔎</span>네이버</a>
       ${p.phone ? `<a class="act" href="tel:${esc(p.phone)}"><span>📞</span>전화</a>` : `<button class="act" type="button" data-copy><span>📋</span>주소</button>`}
     </div>
+    ${cpeHTML(p)}
     ${p.menus ? `<div class="sec"><b>${p.src ? "대표 메뉴" : "많이 말한 메뉴"}</b>🍽 ${esc(p.menus)}</div>` : ""}
     ${p.comment ? `<div class="sec"><b>대표 댓글</b><div class="quote">“${esc(p.comment)}”${p.comment_likes ? ` <small>👍 ${p.comment_likes.toLocaleString()}</small>` : ""}</div></div>` : ""}
     ${p.episode || vids ? `<div class="sec"><b>나온 편</b>${p.episode ? `<div style="margin-bottom:6px">${esc(p.episode)}</div>` : ""}<div class="vids">${vids}</div></div>` : ""}
