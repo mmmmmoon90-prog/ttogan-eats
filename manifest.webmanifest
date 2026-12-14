@@ -1,6 +1,6 @@
 {
-  "name": "또간집 댓글 맛집지도",
-  "short_name": "맛집지도",
+  "name": "토맛토 — 토박이 맛집 지도",
+  "short_name": "토맛토",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

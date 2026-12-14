@@ -1,5 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2"><link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#d9442b"><meta name="apple-mobile-web-app-title" content="맛집지도"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="또간집 영상 댓글에서 동네 사람들이 가장 많이 추천한 전국 맛집 3,500곳+를 추천 수 순위로 모은 지도. 길찾기·가봤어요 체크·메모까지. 팬이 만든 비공식 지도."><meta property="og:type" content="website"><meta property="og:site_name" content="또간집 댓글 맛집지도"><meta property="og:title" content="또간집 댓글 맛집지도 — 동네 사람들이 댓글로 추천한 전국 맛집"><meta property="og:description" content="전국 3,500곳+ 추천 수 순위, 길찾기·가봤어요 체크까지 한 번에"><meta property="og:url" content="https://mmmmmoon90-prog.github.io/ttogan-eats/"><meta property="og:image" content="https://mmmmmoon90-prog.github.io/ttogan-eats/og.png?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head><body>
-<title>또간집 댓글 맛집지도</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2"><link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#d9442b"><meta name="apple-mobile-web-app-title" content="토맛토"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="토맛토 — 토박이들이 유튜브 맛집 영상 댓글로 찍은 전국 맛집 3,500곳+를 추천 수 순위로 모은 지도. 길찾기·가봤어요 체크·메모까지."><meta property="og:type" content="website"><meta property="og:site_name" content="토맛토"><meta property="og:title" content="토맛토 — 토박이들이 댓글로 찍은 맛집 지도"><meta property="og:description" content="토박이들이 찍은 전국 맛집 3,500곳+ · 추천 수 순위 · 길찾기·가봤어요 체크까지"><meta property="og:url" content="https://mmmmmoon90-prog.github.io/ttogan-eats/"><meta property="og:image" content="https://mmmmmoon90-prog.github.io/ttogan-eats/og.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head><body>
+<title>토맛토 — 토박이 맛집 지도</title>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -713,6 +713,7 @@ button{font:inherit;color:inherit}
 #map{grid-column:2;grid-row:1/4;height:100%;z-index:1;background:var(--sea)}
 h1{margin:0;font-size:20px;font-weight:900;letter-spacing:-.02em}
 h1 span{color:var(--accent)}
+h1 .h1s{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:4px}
 .sub{margin:4px 0 10px;color:var(--muted);font-size:12px;line-height:1.5}
 .search{display:flex;gap:8px}
 .sbox{flex:1;min-width:0;display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 4px 0 12px}
@@ -855,8 +856,8 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:
 </style>
 <div id="app">
   <div id="top">
-    <h1>또간집 <span>댓글 맛집</span>지도</h1>
-    <p class="sub">시청자 댓글에서 추천한 사람이 많은 순서예요. 팬이 만든 비공식 지도예요.</p>
+    <h1>토<span>맛</span>토 <small class="h1s">토박이 맛집 지도</small></h1>
+    <p class="sub">유튜브 맛집 영상 댓글에서 동네 사람들이 추천한 수가 많은 순서예요.</p>
     <div class="search">
       <label class="sbox"><input id="q" type="search" enterkeyhint="search" placeholder="식당·메뉴·동네 (예: 칼국수, 전주)" autocomplete="off"><button id="qx" type="button" aria-label="검색어 지우기" hidden>✕</button></label>
       <select id="region" aria-label="지역"><option value="">전체 지역</option></select>
@@ -1055,8 +1056,8 @@ function cpeHTML(p) {
 function placeUrl(p) { return location.origin + location.pathname + "#" + encodeURIComponent(p.key); }
 async function sharePlace(p) {
   const url = placeUrl(p);
-  const text = `${p.name} · ${p.region} — ${p.src ? "직접 조사" : "또간집 댓글 추천 " + p.votes + "명"}${p.menus ? " · " + p.menus.split(",")[0].replace(/\(\d+\)/, "").trim() : ""}`;
-  if (navigator.share) { try { await navigator.share({title: p.name + " — 또간집 댓글 맛집지도", text, url}); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  const text = `${p.name} · ${p.region} — ${p.src ? "직접 조사" : "토박이 추천 " + p.votes + "명"}${p.menus ? " · " + p.menus.split(",")[0].replace(/\(\d+\)/, "").trim() : ""}`;
+  if (navigator.share) { try { await navigator.share({title: p.name + " — 토맛토", text, url}); return; } catch (e) { if (e && e.name === "AbortError") return; } }
   try { await navigator.clipboard.writeText(text + "\n" + url); toast("가게 링크를 복사했어요"); }
   catch (e) { toast("복사하지 못했어요"); }
 }
@@ -1079,7 +1080,7 @@ function detail(p) {
     ${cpeHTML(p)}
     ${p.menus ? `<div class="sec"><b>${p.src ? "대표 메뉴" : "많이 말한 메뉴"}</b>🍽 ${esc(p.menus)}</div>` : ""}
     ${p.comment ? `<div class="sec"><b>대표 댓글</b><div class="quote">“${esc(p.comment)}”${p.comment_likes ? ` <small>👍 ${p.comment_likes.toLocaleString()}</small>` : ""}</div></div>` : ""}
-    ${p.episode || vids ? `<div class="sec"><b>나온 편</b>${p.episode ? `<div style="margin-bottom:6px">${esc(p.episode)}</div>` : ""}<div class="vids">${vids}</div></div>` : ""}
+    ${vids ? `<div class="sec"><b>추천 댓글이 달린 영상</b><div class="vids">${vids}</div></div>` : ""}
     <div class="sec"><b>주소${p.phone ? " · 전화" : ""}</b><div class="addr"><span>${esc(p.address)}${p.phone ? `<br>${esc(p.phone)}` : ""}</span><button type="button" data-copy>복사</button></div></div>
     <div class="mine">
       <button class="visit${m.visited ? " on" : ""}" type="button">${m.visited ? "✓ 가봤어요" : "가봤어요 체크"}</button>
