@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2"><link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#d9442b"><meta name="apple-mobile-web-app-title" content="맛집지도"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2"><link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#d9442b"><meta name="apple-mobile-web-app-title" content="맛집지도"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="또간집 영상 댓글에서 동네 사람들이 가장 많이 추천한 전국 맛집 3,500곳+를 추천 수 순위로 모은 지도. 길찾기·가봤어요 체크·메모까지. 팬이 만든 비공식 지도."><meta property="og:type" content="website"><meta property="og:site_name" content="또간집 댓글 맛집지도"><meta property="og:title" content="또간집 댓글 맛집지도 — 동네 사람들이 댓글로 추천한 전국 맛집"><meta property="og:description" content="전국 3,500곳+ 추천 수 순위, 길찾기·가봤어요 체크까지 한 번에"><meta property="og:url" content="https://mmmmmoon90-prog.github.io/ttogan-eats/"><meta property="og:image" content="https://mmmmmoon90-prog.github.io/ttogan-eats/og.png?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head><body>
 <title>또간집 댓글 맛집지도</title>
 <style>/* required styles */
 
@@ -786,6 +786,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:
 .addr{display:flex;gap:8px;align-items:center;color:var(--muted)}
 .addr span{flex:1;min-width:0}
 .addr button{flex:none;border:1px solid var(--line);background:none;border-radius:8px;padding:3px 8px;font-size:12px;cursor:pointer}
+.share{width:100%;margin:4px 0 2px;padding:9px;border-radius:12px;border:1px dashed var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .cpe{display:flex;gap:10px;align-items:center;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none}
 .cpe img{width:52px;height:52px;border-radius:9px;object-fit:cover;flex:none;background:#fff}
 .cpe span{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
@@ -855,7 +856,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:
 <div id="app">
   <div id="top">
     <h1>또간집 <span>댓글 맛집</span>지도</h1>
-    <p class="sub">시청자 댓글에서 추천한 사람이 많은 순서예요.</p>
+    <p class="sub">시청자 댓글에서 추천한 사람이 많은 순서예요. 팬이 만든 비공식 지도예요.</p>
     <div class="search">
       <label class="sbox"><input id="q" type="search" enterkeyhint="search" placeholder="식당·메뉴·동네 (예: 칼국수, 전주)" autocomplete="off"><button id="qx" type="button" aria-label="검색어 지우기" hidden>✕</button></label>
       <select id="region" aria-label="지역"><option value="">전체 지역</option></select>
@@ -1051,6 +1052,14 @@ function cpeHTML(p) {
   const rows = ps.map(x => `<a class="cpe" href="https://link.coupang.com/a/${esc(x.u)}" target="_blank" rel="sponsored noopener"><img src="https://${esc(x.i)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>${esc(x.t)}</b>${x.c ? `<small>★ ${Number(x.r).toFixed(1)} · 리뷰 ${x.c.toLocaleString()}</small>` : `<small>쿠팡에서 보기</small>`}</span><i>›</i></a>`).join("");
   return `<div class="sec cpes"><b>📦 택배로 시켜먹기</b>${rows}<p class="cpe-note">이 가게 이름으로 쿠팡에서 파는 상품이에요. 가격·재고는 쿠팡에서 확인하세요.<br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>`;
 }
+function placeUrl(p) { return location.origin + location.pathname + "#" + encodeURIComponent(p.key); }
+async function sharePlace(p) {
+  const url = placeUrl(p);
+  const text = `${p.name} · ${p.region} — ${p.src ? "직접 조사" : "또간집 댓글 추천 " + p.votes + "명"}${p.menus ? " · " + p.menus.split(",")[0].replace(/\(\d+\)/, "").trim() : ""}`;
+  if (navigator.share) { try { await navigator.share({title: p.name + " — 또간집 댓글 맛집지도", text, url}); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(text + "\n" + url); toast("가게 링크를 복사했어요"); }
+  catch (e) { toast("복사하지 못했어요"); }
+}
 function detail(p) {
   const m = mineOf(p), L_ = links(p);
   const vids = (p.videos || []).map((v, i) => `<a href="${esc(v)}" target="_blank" rel="noopener">▶ 영상${p.videos.length > 1 ? " " + (i + 1) : ""}</a>`).join("");
@@ -1066,6 +1075,7 @@ function detail(p) {
       <a class="act" href="${esc(L_.naver)}" target="_blank" rel="noopener"><span>🔎</span>네이버</a>
       ${p.phone ? `<a class="act" href="tel:${esc(p.phone)}"><span>📞</span>전화</a>` : `<button class="act" type="button" data-copy><span>📋</span>주소</button>`}
     </div>
+    <button class="share" type="button" data-share>🔗 이 가게 공유하기</button>
     ${cpeHTML(p)}
     ${p.menus ? `<div class="sec"><b>${p.src ? "대표 메뉴" : "많이 말한 메뉴"}</b>🍽 ${esc(p.menus)}</div>` : ""}
     ${p.comment ? `<div class="sec"><b>대표 댓글</b><div class="quote">“${esc(p.comment)}”${p.comment_likes ? ` <small>👍 ${p.comment_likes.toLocaleString()}</small>` : ""}</div></div>` : ""}
@@ -1077,6 +1087,7 @@ function detail(p) {
       <div class="saved"></div>
     </div>`;
   el.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(p.address));
+  el.querySelector("[data-share]").onclick = () => sharePlace(p);
   const btn = el.querySelector(".visit"), ta = el.querySelector("textarea"), st = el.querySelector(".saved");
   ta.value = m.memo || "";
   btn.onclick = () => { const on = !mineOf(p).visited; btn.classList.toggle("on", on); btn.textContent = on ? "✓ 가봤어요" : "가봤어요 체크"; saveMine(p, {visited: on, memo: ta.value}, st); };
@@ -1287,6 +1298,14 @@ render(false);
 updateAdmin();
 requestAnimationFrame(() => { measureTop(); setSheet("peek"); });
 initStore().then(s => { store = s; refreshMine(); });
+function openFromHash() {
+  const k = decodeURIComponent(location.hash.slice(1));
+  const p = k && PLACES.find(x => x.key === k);
+  if (!p) return;
+  if (MOBILE) cluster.zoomToShowLayer(p.marker, () => openDetail(p)); else openDetail(p);
+}
+setTimeout(openFromHash, 400);
+window.addEventListener("hashchange", openFromHash);
 </script>
 
 </body></html>
