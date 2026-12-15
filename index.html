@@ -746,6 +746,17 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:
 .badge.gold{color:#7a5300;background:color-mix(in srgb,var(--gold) 25%,transparent)}
 .memo-line{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty{padding:24px 18px;color:var(--muted);font-size:14px}
+.shop-head{margin:0;padding:14px 18px 10px;font-size:15px;font-weight:800;line-height:1.4;border-bottom:1px solid var(--line)}
+.shop-head small{font-size:12px;font-weight:500;color:var(--muted)}
+.shop{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.shop-img img{width:64px;height:64px;border-radius:10px;object-fit:cover;display:block;background:#fff}
+.shop-txt{min-width:0;display:flex;flex-direction:column;gap:3px}
+.shop-txt b{font-size:14px;line-height:1.35}
+.shop-txt small{font-size:12px;color:var(--muted)}
+.shop-place{all:unset;cursor:pointer;font-size:12.5px;color:var(--accent);font-weight:700}
+.shop-go{font-size:12px;font-weight:800;text-align:center;line-height:1.3;color:#fff;background:var(--accent);border-radius:10px;padding:8px 10px;text-decoration:none}
+.shop-note{padding:10px 18px 18px}
+.tab{flex-direction:column;gap:1px;white-space:nowrap;font-size:12.5px;padding:6px 2px}
 .sido{color:var(--sido);font:700 12px/18px "Noto Sans KR",sans-serif;text-align:center;letter-spacing:.08em;pointer-events:none;text-shadow:0 0 3px var(--land)}
 #map.far .sido{display:none}
 #map.near .sido{display:none}
@@ -802,7 +813,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:
 .mine textarea{font:inherit;font-size:16px;width:100%;margin-top:8px;min-height:70px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)}
 .saved{font-size:11px;color:var(--muted);margin-top:4px;min-height:14px}
 #grab,#detail{display:none}
-#tabs{grid-column:1;grid-row:3;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--panel);border-right:1px solid var(--line);border-top:1px solid var(--line);padding:6px 10px;z-index:3}
+#tabs{grid-column:1;grid-row:3;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--panel);border-right:1px solid var(--line);border-top:1px solid var(--line);padding:6px 10px;z-index:3}
 .tab{display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:none;border-radius:10px;padding:8px 4px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
 .tab span{font-size:16px}
 .tab.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
@@ -891,6 +902,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:
     <button class="tab" type="button" data-t="top"><span>🏆</span>지역 1위</button>
     <button class="tab" type="button" data-t="done"><span>✅</span>가본 곳</button>
     <button class="tab" type="button" data-t="memo"><span>📝</span>메모</button>
+    <button class="tab" type="button" data-t="ship"><span>📦</span>택배</button>
   </nav>
   <section id="detail" aria-label="가게 정보">
     <div id="dhead"><i></i><button id="dclose" type="button" aria-label="닫기">✕</button></div>
@@ -1226,7 +1238,7 @@ document.querySelectorAll(".sort").forEach(b => b.addEventListener("click", () =
   state.sort = b.dataset.s; document.querySelectorAll(".sort").forEach(x => x.classList.toggle("on", x === b));
   render(false); if (MOBILE && sheetState === "peek") setSheet("half");
 }));
-const TAB_MSG = {top: "지역마다 추천 1위만 보여줘요", done: "가본 곳만 보여줘요", memo: "메모 남긴 곳만 보여줘요"};
+const TAB_MSG = {top: "지역마다 추천 1위만 보여줘요", done: "가본 곳만 보여줘요", memo: "메모 남긴 곳만 보여줘요", ship: "택배로 시켜먹을 수 있는 집만 모았어요"};
 $("tabs").addEventListener("click", e => {
   const b = e.target.closest(".tab"); if (!b) return;
   state.tab = state.tab === b.dataset.t ? "all" : b.dataset.t;
@@ -1234,7 +1246,7 @@ $("tabs").addEventListener("click", e => {
   if (TAB_MSG[state.tab]) toast(TAB_MSG[state.tab]);
   if (detailOn) closeDetail();
   render(true);
-  if (MOBILE && (state.tab === "done" || state.tab === "memo")) setSheet("half");
+  if (MOBILE && (state.tab === "done" || state.tab === "memo" || state.tab === "ship")) setSheet("half");
 });
 
 function visible() {
@@ -1247,6 +1259,7 @@ function visible() {
     if (state.tab === "top" && topOf[p.region] !== p) return false;
     if (state.tab === "done" && !m.visited) return false;
     if (state.tab === "memo" && !(m.memo || "").trim()) return false;
+    if (state.tab === "ship" && !CPE[p.key]) return false;
     if (q && !p.hay.includes(q) && !(m.memo || "").toLowerCase().includes(q)) return false;
     return true;
   }).sort(state.sort === "likes" ? (a, b) => (b.comment_likes || 0) - (a.comment_likes || 0) : (a, b) => b.votes - a.votes);
@@ -1257,6 +1270,19 @@ function render(fit) {
   const done = PLACES.filter(p => mineOf(p).visited).length;
   $("count").textContent = `${shown.length.toLocaleString()}곳` + (done ? ` · 가본 곳 ${done}` : "");
   const empty = {done: "아직 가봤어요 체크한 곳이 없어요. 가게를 눌러 체크해 보세요.", memo: "메모 남긴 곳이 아직 없어요."}[state.tab] || "조건에 맞는 식당이 없어요.";
+  if (state.tab === "ship") {
+    const rows = shown.flatMap(p => CPE[p.key].map(x => `<div class="shop">
+      <a class="shop-img" href="https://link.coupang.com/a/${esc(x.u)}" target="_blank" rel="sponsored noopener"><img src="https://${esc(x.i)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></a>
+      <div class="shop-txt"><b>${esc(x.t)}</b>
+        <button type="button" class="shop-place" data-id="${p.id}">${esc(p.name)} · ${esc(p.region.split(" ").slice(-1)[0])} · 추천 ${p.votes}명 ›</button>
+        ${x.c ? `<small>★ ${Number(x.r).toFixed(1)} · 리뷰 ${x.c.toLocaleString()}</small>` : ""}</div>
+      <a class="shop-go" href="https://link.coupang.com/a/${esc(x.u)}" target="_blank" rel="sponsored noopener">쿠팡에서<br>보기</a></div>`)).join("");
+    $("list").innerHTML = `<p class="shop-head">📦 집에서 시켜먹는 동네 맛집<br><small>가게 이름으로 쿠팡에서 파는 택배·밀키트예요. 가격·재고는 쿠팡에서 확인하세요.</small></p>${rows || `<p class="empty">조건에 맞는 상품이 없어요.</p>`}<p class="cpe-note shop-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`;
+    $("count").textContent = `${shown.length}곳 · 상품 ${shown.reduce((n, p) => n + CPE[p.key].length, 0)}개`;
+    if (fit && shown.length) map.fitBounds(L.latLngBounds(shown.map(p => [p.lat, p.lng])), {maxZoom: 14,
+      paddingTopLeft: [30, MOBILE ? $("top").offsetHeight + 20 : 60], paddingBottomRight: [30, 30 + sheetShown()]});
+    return;
+  }
   $("list").innerHTML = shown.slice(0, 300).map((p, i) => {
     const m = mineOf(p);
     return `<button type="button" class="item${topOf[p.region] === p ? " top" : ""}${p.id === selId ? " on" : ""}" data-id="${p.id}">
@@ -1278,6 +1304,8 @@ function refreshMine() {
   render(false);
 }
 $("list").addEventListener("click", e => {
+  const sp = e.target.closest(".shop-place");
+  if (sp) { const p = PLACES[+sp.dataset.id]; if (MOBILE) cluster.zoomToShowLayer(p.marker, () => openDetail(p)); else openDetail(p); return; }
   const el = e.target.closest(".item"); if (!el) return;
   const p = PLACES[+el.dataset.id];
   if (MOBILE) { cluster.zoomToShowLayer(p.marker, () => openDetail(p)); return; }
