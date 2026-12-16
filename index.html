@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=5"><link rel="manifest" href="manifest.webmanifest?v=5"><meta name="theme-color" content="#d9442b"><meta name="apple-mobile-web-app-title" content="토맛토"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="토맛토 — 토박이들이 유튜브 맛집 영상 댓글로 찍은 전국 맛집 3,500곳+를 추천 수 순위로 모은 지도. 길찾기·가봤어요 체크·메모까지."><meta property="og:type" content="website"><meta property="og:site_name" content="토맛토"><meta property="og:title" content="토맛토 — 토박이들이 댓글로 찍은 맛집 지도"><meta property="og:description" content="토박이들이 찍은 전국 맛집 3,500곳+ · 추천 수 순위 · 길찾기·가봤어요 체크까지"><meta property="og:url" content="https://mmmmmoon90-prog.github.io/ttogan-eats/"><meta property="og:image" content="https://mmmmmoon90-prog.github.io/ttogan-eats/og.png?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=5"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=5"><link rel="manifest" href="manifest.webmanifest?v=6"><meta name="theme-color" content="#2454ff"><meta name="apple-mobile-web-app-title" content="토맛토"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="토맛토 — 토박이들이 유튜브 맛집 영상 댓글로 찍은 전국 맛집 3,500곳+를 추천 수 순위로 모은 지도. 길찾기·가봤어요 체크·메모까지."><meta property="og:type" content="website"><meta property="og:site_name" content="토맛토"><meta property="og:title" content="토맛토 — 토박이들이 댓글로 찍은 맛집 지도"><meta property="og:description" content="토박이들이 찍은 전국 맛집 3,500곳+ · 추천 수 순위 · 길찾기·가봤어요 체크까지"><meta property="og:url" content="https://mmmmmoon90-prog.github.io/ttogan-eats/"><meta property="og:image" content="https://mmmmmoon90-prog.github.io/ttogan-eats/og.png?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head><body>
 <title>토맛토 — 토박이 맛집 지도</title>
 <script data-goatcounter="https://tomatto.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>/* required styles */
@@ -895,6 +895,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:
       <button class="sort on" type="button" data-s="votes">추천순</button>
       <button class="sort" type="button" data-s="likes">댓글 공감순</button>
     </div>
+    <div id="today"></div>
     <div class="note" id="storeNote" hidden></div>
     <div id="list"></div>
   </aside>
@@ -1156,7 +1157,7 @@ PLACES.forEach((p, i) => {
 // ---------- 모바일: 위 검색창, 아래 목록 시트 ----------
 const side = $("side"), app = $("app");
 function measureTop() { if (MOBILE) app.style.setProperty("--top", $("top").offsetHeight + "px"); }
-const PEEK = () => $("grab").offsetHeight + $("sortbar").offsetHeight;
+const PEEK = () => $("grab").offsetHeight + $("sortbar").offsetHeight + ($("today") ? $("today").offsetHeight : 0);
 let sheetState = "peek", sheetOff = 0;
 function offsets() { const h = side.offsetHeight; return {full: 0, half: Math.max(0, h - app.offsetHeight * 0.5), peek: Math.max(0, h - PEEK())}; }
 function applyOff(px) { sheetOff = px; side.style.setProperty("--off", px + "px"); }
@@ -1237,9 +1238,10 @@ if (MOBILE) {
 }
 
 // ---------- 필터·정렬·탭 ----------
-const state = {tab: "all", cat: null, min: 1, sort: "votes"};
+const state = {tab: "all", cat: null, min: 1, sort: "votes", cur: null};
 $("chips").addEventListener("click", e => {
   const c = e.target.closest(".chip"); if (!c) return;
+  if (state.cur) { state.cur = null; $("today").dispatchEvent(new Event("reset")); }
   if (c.dataset.g === "cat") state.cat = state.cat === c.dataset.v ? null : c.dataset.v;
   else state.min = state.min === +c.dataset.v ? 1 : +c.dataset.v;
   document.querySelectorAll('.chip[data-g="cat"]').forEach(x => x.classList.toggle("on", x.dataset.v === state.cat));
@@ -1253,6 +1255,7 @@ document.querySelectorAll(".sort").forEach(b => b.addEventListener("click", () =
 const TAB_MSG = {top: "지역마다 추천 1위만 보여줘요", done: "가본 곳만 보여줘요", memo: "메모 남긴 곳만 보여줘요", ship: "택배로 시켜먹을 수 있는 집만 모았어요"};
 $("tabs").addEventListener("click", e => {
   const b = e.target.closest(".tab"); if (!b) return;
+  if (state.cur) { state.cur = null; $("today").dispatchEvent(new Event("reset")); }
   state.tab = state.tab === b.dataset.t ? "all" : b.dataset.t;
   document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.t === state.tab));
   if (TAB_MSG[state.tab]) toast(TAB_MSG[state.tab]);
@@ -1264,6 +1267,7 @@ $("tabs").addEventListener("click", e => {
 function visible() {
   const q = $("q").value.trim().toLowerCase(), reg = $("region").value;
   return PLACES.filter(p => {
+    if (state.cur && !state.cur.ids.has(p.id)) return false;
     if (reg) { if (reg[0] === "@" ? sidoOf(p.region) !== reg.slice(1) : p.region !== reg) return false; }
     if (p.votes < state.min && !p.src) return false;
     if (state.cat && !p.cat.has(state.cat)) return false;
@@ -1348,6 +1352,206 @@ setTimeout(openFromHash, 400);
 window.addEventListener("hashchange", openFromHash);
 </script>
 
+
+<style>
+/* 오늘의 추천 (2026-12-16) */
+#today{padding:2px 0 10px;border-bottom:1px solid var(--line)}
+#today .tt{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scroll-padding:0 16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+#today .tt::after{content:"";flex:none;width:8px}
+#today .tt::-webkit-scrollbar{display:none}
+.tc{flex:none;width:188px;scroll-snap-align:start;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink);font:inherit}
+.tc small{display:block;font-size:11.5px;font-weight:700;color:var(--accent)}
+.tc b{display:block;font-size:15px;font-weight:800;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc span{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#today .cur{display:flex;align-items:center;gap:10px;padding:0 16px}
+#today .cur button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+#today .cur div{min-width:0}
+#today .cur small{display:block;font-size:11.5px;font-weight:700;color:var(--accent)}
+#today .cur b{display:block;font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:761px){#today{padding-top:10px}#today .tt,#today .cur{padding:0 18px}}
+</style>
+
+<script>
+// ---------- 오늘의 추천 (2026-12-16) ----------
+(function () {
+  const box = document.getElementById("today");
+  if (!box) return;
+  const KST = new Date(Date.now() + 9 * 3600e3);
+  const ymd = KST.toISOString().slice(0, 10);
+  const month = KST.getUTCMonth() + 1;
+  const dayNo = Math.floor(Date.now() / 864e5);
+  const base = PLACES.filter(p => !p.src);
+  const byVotes = a => a.slice().sort((x, y) => y.votes - x.votes);
+  const reg2 = r => (r || "").split(" ").slice(0, 2).join(" ");
+  const short = r => reg2(r).replace(/특별자치도|특별자치시|광역시|특별시/g, "").replace("전남광주통합", "광주").trim();
+  const firstMenus = p => (p.menus || "").split(",").map(s => s.replace(/\(\d+\)/, "").trim());
+  const menuCount = (p, re) => (p.menus || "").split(",").reduce((n, s) => {
+    const m = s.match(/^\s*(.*?)\((\d+)\)\s*$/); const name = m ? m[1] : s.trim(); const c = m ? +m[2] : 1;
+    return re.test(name) ? n + c : n;
+  }, 0);
+
+  // 1) 오늘의 동네
+  const regs = {};
+  base.forEach(p => { const r = reg2(p.region); (regs[r] = regs[r] || []).push(p); });
+  const regList = Object.entries(regs).filter(([, a]) => a.length >= 5)
+    .map(([r, a]) => [r, byVotes(a).slice(0, 5)]).sort((a, b) => b[1].reduce((n, p) => n + p.votes, 0) - a[1].reduce((n, p) => n + p.votes, 0));
+  const pickRegion = regList.length ? regList[dayNo % regList.length] : null;
+
+  // 2) 날씨
+  const W = {
+    cold: {t: "추운 날엔 국밥·탕", re: /국밥|해장국|곰탕|설렁탕|감자탕|찌개|전골|순대국|추어|삼계탕/},
+    rain: {t: "비 오는 날엔 칼국수", re: /칼국수|수제비|파전|빈대떡|전집|부침/},
+    snow: {t: "눈 오는 날엔 뜨끈한 국물", re: /국밥|해장국|곰탕|설렁탕|칼국수|감자탕|전골/},
+    hot: {t: "더운 날엔 냉면·밀면", re: /냉면|밀면|막국수|콩국수|물회/},
+    mild: {t: "오늘은 고기 굽는 날", re: /고기|갈비|삼겹|곱창|막창|한우|소고기|돼지/},
+  };
+  const wPick = k => byVotes(base.filter(p => W[k].re.test((p.category || "") + " " + firstMenus(p)[0])));
+
+  // 3) 제철
+  const SEASON = month === 12 || month <= 2 ? {t: "굴·방어·과메기", re: /^(굴|석화)|굴(보쌈|국밥|전|구이|찜|무침|짬뽕|칼국수|요리|코스)|방어|과메기|대게|꼬막|매생이|홍게/, cat: /$^/}
+    : month <= 5 ? {t: "주꾸미·도다리·멍게", re: /주꾸미|쭈꾸미|도다리|멍게|미나리|바지락/, cat: /$^/}
+    : month <= 8 ? {t: "냉면·콩국수·장어", re: /냉면|밀면|콩국수|장어|민어|물회/, cat: /냉면|장어/}
+    : {t: "전어·대하·꽃게", re: /전어|대하|꽃게|새우|송이/, cat: /$^/};
+  const seasonal = byVotes(base.filter(p => menuCount(p, SEASON.re) >= 2 || SEASON.cat.test(p.category || "") || SEASON.re.test(p.name)));
+
+  // 4) 새로 들어온 동네
+  const epOf = p => { const m = String(p.episode || "").match(/EP\.?\s*(\d+)/); return m ? +m[1] : 0; };
+  // 가장 최근 편부터 거꾸로 모아 30곳이 넘을 때까지
+  const eps = [...new Set(base.map(epOf).filter(Boolean))].sort((a, b) => b - a);
+  let fresh = [];
+  for (const ep of eps) { fresh = fresh.concat(base.filter(p => epOf(p) === ep)); if (fresh.length >= 30) break; }
+  fresh = byVotes(fresh);
+  const freshRegs = Object.entries(fresh.reduce((o, p) => (o[short(p.region)] = (o[short(p.region)] || 0) + 1, o), {}))
+    .filter(([, n]) => n >= 5).sort((a, b) => b[1] - a[1]).slice(0, 1).map(([r]) => r);
+  const freshName = freshRegs.length ? freshRegs[0] + " 등" : "전국";
+
+  const cards = [];
+  function setCards(list) {
+    cards.length = 0; list.forEach(c => c && c.items.length && cards.push(c));
+    if (!state.cur) drawCards();
+  }
+  function drawCards() {
+    box.innerHTML = `<div class="tt">${cards.map((c, i) => `<button type="button" class="tc" data-i="${i}"><small>${esc(c.label)}</small><b>${esc(c.title)}</b><span>${esc(c.sub)}</span></button>`).join("")}</div>`;
+    if (typeof measureTop === "function" && MOBILE && !state.cur && sheetState === "peek") setSheet("peek");
+  }
+  function drawCur() {
+    box.innerHTML = `<div class="cur"><button type="button" data-x="1">← 전체 보기</button><div><small>${esc(state.cur.label)}</small><b>${esc(state.cur.title)}</b></div></div>`;
+  }
+  box.addEventListener("reset", () => drawCards());
+  box.addEventListener("click", e => {
+    if (e.target.closest("[data-x]")) { state.cur = null; drawCards(); render(true); if (MOBILE) setSheet("peek"); return; }
+    const b = e.target.closest(".tc"); if (!b) return;
+    const c = cards[+b.dataset.i]; if (!c) return;
+    track("오늘의 추천: " + c.label + " / " + c.title);
+    state.cur = {label: c.label, title: c.title, ids: new Set(c.items.map(p => p.id)), order: c.items.map(p => p.id)};
+    state.tab = "all"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.t === "all"));
+    state.cat = null; state.min = 1; document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+    $("q").value = ""; $("qx").hidden = true; $("region").value = "";
+    if (detailOn) closeDetail();
+    drawCur(); render(true); if (MOBILE) setSheet("half");
+  });
+
+  const season = month === 12 || month <= 2 ? "cold" : month <= 5 ? "mild" : month <= 8 ? "hot" : "mild";
+  const weatherCard = (k, sub) => ({label: "오늘 날씨 추천", title: W[k].t, sub, items: wPick(k)});
+  const regionCard = pickRegion && {label: "오늘의 동네", title: `${short(pickRegion[0])} 토박이 TOP5`, sub: `추천 많은 5곳 · ${pickRegion[1][0].name}`, items: pickRegion[1]};
+  const base4 = () => [
+    null,
+    null,
+    seasonal.length >= 5 && {label: `${month}월 제철`, title: SEASON.t, sub: `${seasonal.length}곳 · ${seasonal[0].name}`, items: seasonal},
+    fresh.length && {label: "최근 업데이트", title: `${freshName} ${fresh.length}곳`, sub: `새로 들어온 가게 · ${fresh[0].name}`, items: fresh},
+  ];
+  let c1 = regionCard, c2 = weatherCard(season, "서울 날씨 불러오는 중");
+  const draw = () => { const a = base4(); a[0] = c1; a[1] = c2; setCards(a); };
+  draw();
+
+  fetch("today.json?x=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(t => {
+    if (!t || !t.date || !Array.isArray(t.keys)) return;
+    const age = (Date.parse(ymd) - Date.parse(t.date)) / 864e5;
+    if (!(age >= 0 && age <= 2)) return;
+    const items = t.keys.map(k => PLACES.find(p => p.key === k)).filter(Boolean);
+    if (items.length < 3) return;
+    c1 = {label: t.label || "오늘의 동네", title: t.title, sub: t.sub || `쓰레드에 올린 ${items.length}곳`, items};
+    draw();
+  }).catch(() => {});
+
+  const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 6000);
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&current=temperature_2m,weather_code&timezone=Asia%2FSeoul", {signal: ctrl.signal})
+    .then(r => r.json()).then(d => {
+      const t = Math.round(d.current.temperature_2m), c = d.current.weather_code;
+      const snow = (c >= 71 && c <= 77) || c === 85 || c === 86, rain = !snow && ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95);
+      const k = snow ? "snow" : rain ? "rain" : t <= 7 ? "cold" : t >= 26 ? "hot" : "mild";
+      const sky = snow ? "눈" : rain ? "비" : c <= 1 ? "맑음" : c <= 3 ? "구름" : "흐림";
+      c2 = weatherCard(k, `서울 ${t}℃ ${sky} · ${wPick(k).length}곳`); draw();
+    }).catch(() => { c2 = weatherCard(season, `${wPick(season).length}곳`); draw(); });
+})();
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{
+  --bg:#eef3ff; --panel:#ffffff; --ink:#14214f; --muted:#6574a0; --line:#dce4fa; --chip:#e8eeff;
+  --accent:#2454ff; --cluster:#2454ff; --accent-ink:#fff; --tomato:#ff4b2b; --leaf:#2fb35a; --gold:#ffc531; --ok:#19a866; --ok-bg:#e1f6ec;
+  --shadow:0 10px 30px rgba(20,40,120,.16);
+  --sea:#d6e3ff; --land:#ffffff; --land-far:#eef2fb; --coast:#a9bbe8; --sido:#6574a0; --sgg:#b7c4ea; --dong:#d6def5; --halo:#ffffff;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0c1330; --panel:#141d44; --ink:#eef2ff; --muted:#9aa6d6; --line:#25305f; --chip:#1d2858;
+  --accent:#5c7dff; --cluster:#5c7dff; --accent-ink:#fff; --tomato:#ff6a4d; --leaf:#43c96e; --gold:#ffd04d; --ok:#3fcf86; --ok-bg:#16352a;
+  --shadow:0 10px 30px rgba(0,0,0,.5);
+  --sea:#0a1230; --land:#18224d; --land-far:#121a3e; --coast:#33427e; --sido:#9aa6d6; --sgg:#3a4884; --dong:#2a3568; --halo:#18224d; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0c1330; --panel:#141d44; --ink:#eef2ff; --muted:#9aa6d6; --line:#25305f; --chip:#1d2858;
+  --accent:#5c7dff; --cluster:#5c7dff; --accent-ink:#fff; --tomato:#ff6a4d; --leaf:#43c96e; --gold:#ffd04d; --ok:#3fcf86; --ok-bg:#16352a;
+  --shadow:0 10px 30px rgba(0,0,0,.5);
+  --sea:#0a1230; --land:#18224d; --land-far:#121a3e; --coast:#33427e; --sido:#9aa6d6; --sgg:#3a4884; --dong:#2a3568; --halo:#18224d; color-scheme:dark;
+}
+
+/* ===== 귀여운 테마 공통 (2026-12-16) ===== */
+.name,.votes,.rank,#count,.tc b,#today .cur b,.tab,.marker-cluster div,.pin b,.pop h3,.pop .sc b,.shop-head,.act{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400}
+.name{font-size:17px;letter-spacing:-.01em}
+.votes{font-size:19px}
+#count{font-size:17px}
+.tab{font-size:12.5px}
+.tc b{font-size:16.5px}
+.rank{width:30px;height:30px;font-size:14px;border-radius:50%}
+.chip{border-radius:999px;font-weight:700}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sort{border-radius:999px}
+.sort.on{border-color:var(--accent);color:var(--accent)}
+.tab.on{color:var(--accent)}
+#today .tc{border-radius:18px;border:0;background:var(--chip);padding-top:10px;padding-bottom:10px}
+.tc small{color:var(--accent)}
+#today .cur small{color:var(--accent)}
+.sbox,select{border-radius:999px}
+@media (max-width:760px){#side,#detail{border-radius:26px 26px 0 0}#grab i,#dhead i{background:var(--accent);opacity:.35}}
+/* 핀: 꼭지 달린 토마토 */
+.pin{border-radius:50%;transform:none;background:var(--tomato);color:#fff;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.pin b{transform:none;font-size:12px}
+.pin::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:8px;margin-left:-7px;background:var(--leaf);
+  clip-path:polygon(50% 100%,0 20%,30% 40%,50% 0,70% 40%,100% 20%);}
+.pin.gold{background:var(--gold);color:#3a2600}
+.pin.done{background:var(--ok)}
+.pin.done::after{transform:none}
+.pin.sel{outline:3px solid var(--accent);outline-offset:2px}
+.marker-cluster div{background:var(--cluster);color:#fff;border:3px solid #fff;font-size:14px;padding-top:2px}
+.votes{color:var(--tomato)}
+.pop .sc b{color:var(--tomato)}
+.item.top .rank{background:var(--gold);color:#3a2600}
+.act.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.leaflet-container .pop a.act.main{color:#fff}
+.shop-go{background:var(--accent)}
+.chip{box-shadow:0 2px 8px rgba(30,40,90,.12)}
+/* 여백 통일: 화면 양옆 16, 글자 위아래 같게 (2026-12-16 측정 보정) */
+.chip{padding-top:7px;padding-bottom:9px}
+.sort{padding-top:4px;padding-bottom:6px}
+@media (max-width:760px){
+  #top{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .chips{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding:0 16px}
+  .chips::after{content:"";flex:none;width:10px}
+  .tab{padding-top:3px;padding-bottom:5px}
+}
+</style>
 <!-- 홈 화면에 추가 안내 (2026-12-16, 낚시지도와 같은 방식) -->
 <style>
 #a2hs{position:fixed;left:12px;right:12px;bottom:calc(var(--tabh,0px) + 12px + env(safe-area-inset-bottom,0px));z-index:1000;max-width:440px;margin:0 auto;background:var(--panel);color:var(--ink);border-radius:18px;box-shadow:0 12px 40px rgba(10,40,55,.28);padding:16px 16px 12px;transform:translateY(140%);opacity:0;transition:transform .35s ease,opacity .35s ease;font-size:15px;line-height:1.45}
