@@ -1157,7 +1157,7 @@ PLACES.forEach((p, i) => {
 // ---------- 모바일: 위 검색창, 아래 목록 시트 ----------
 const side = $("side"), app = $("app");
 function measureTop() { if (MOBILE) app.style.setProperty("--top", $("top").offsetHeight + "px"); }
-const PEEK = () => $("grab").offsetHeight + $("sortbar").offsetHeight + ($("today") ? $("today").offsetHeight : 0);
+const PEEK = () => $("grab").offsetHeight + $("sortbar").offsetHeight;
 let sheetState = "peek", sheetOff = 0;
 function offsets() { const h = side.offsetHeight; return {full: 0, half: Math.max(0, h - app.offsetHeight * 0.5), peek: Math.max(0, h - PEEK())}; }
 function applyOff(px) { sheetOff = px; side.style.setProperty("--off", px + "px"); }
@@ -1598,8 +1598,15 @@ window.addEventListener("hashchange", openFromHash);
     if (!fold && st > 40) set(true);
     else if (fold && st <= 2) set(false);
   }, {passive: true});
-  T.addEventListener("click", function(){ set(false); });
-  new MutationObserver(function(){ if (L.scrollTop <= 2) set(false); }).observe(T, {childList: true});
+  var isPeek = function(){ try { return sheetState === "peek"; } catch (e) { return false; } };
+  T.addEventListener("click", function(){ if (!isPeek()) set(false); });
+  new MutationObserver(function(){ if (L.scrollTop <= 2 && !isPeek()) set(false); }).observe(T, {childList: true});
+  /* 목록을 맨 아래로 내린 상태(접힌 판)에서는 카드도 접어서 낚시지도처럼 판이 낮게 내려가게 (2026-12-16) */
+  if (typeof setSheet === "function") {
+    var orig = setSheet;
+    setSheet = function(st){ if (st === "peek") set(true); else if (L.scrollTop <= 2) set(false); return orig.apply(this, arguments); };
+    if (isPeek()) set(true);
+  }
 })();
 </script>
 <!-- 홈 화면에 추가 안내 (2026-12-16, 낚시지도와 같은 방식) -->
