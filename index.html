@@ -872,7 +872,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:
     <h1>토<span>맛</span>토 <small class="h1s">토박이 맛집 지도</small></h1>
     <p class="sub">유튜브 맛집 영상 댓글에서 동네 사람들이 추천한 수가 많은 순서예요.</p>
     <div class="search">
-      <label class="sbox"><input id="q" type="search" enterkeyhint="search" placeholder="식당·메뉴·동네 (예: 칼국수, 전주)" autocomplete="off"><button id="qx" type="button" aria-label="검색어 지우기" hidden>✕</button></label>
+      <label class="sbox"><input id="q" type="search" enterkeyhint="search" placeholder="식당·메뉴·동네 검색" autocomplete="off"><button id="qx" type="button" aria-label="검색어 지우기" hidden>✕</button></label>
       <select id="region" aria-label="지역"><option value="">전체 지역</option></select>
     </div>
     <div class="chips" id="chips">
@@ -901,7 +901,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:
   </aside>
   <div id="map"></div>
   <nav id="tabs" aria-label="보기">
-    <button class="tab on" type="button" data-t="all"><span>🍽</span>전체</button>
+    <button class="tab on" type="button" data-t="all"><span>🍽️</span>전체</button>
     <button class="tab" type="button" data-t="top"><span>🏆</span>지역 1위</button>
     <button class="tab" type="button" data-t="done"><span>✅</span>가본 곳</button>
     <button class="tab" type="button" data-t="memo"><span>📝</span>메모</button>
@@ -1542,6 +1542,14 @@ window.addEventListener("hashchange", openFromHash);
 .leaflet-container .pop a.act.main{color:#fff}
 .shop-go{background:var(--accent)}
 .chip{box-shadow:0 2px 8px rgba(30,40,90,.12)}
+/* 버튼 안 글자 간격 맞춤 (2026-12-16 픽셀로 재서 보정) */
+#region{-webkit-appearance:none;appearance:none;background-repeat:no-repeat;background-position:right 14px center;background-size:10px 6px;padding-left:14px;padding-right:32px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236574a0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#region{padding-top:0;padding-bottom:2px}
+.badge{box-sizing:border-box;height:19px;line-height:17px;padding:1px 7px}
+.tag{box-sizing:border-box;height:21px;line-height:17px;padding:2px 9px}
+.rank{padding-top:2px}
+#dclose{padding:3px 0 0;right:2px}
 /* 여백 통일: 화면 양옆 16, 글자 위아래 같게 (2026-12-16 측정 보정) */
 #today{padding-top:12px!important;padding-bottom:12px!important}
 #today .tt,#today .cur{padding-left:16px;padding-right:16px}
@@ -1553,7 +1561,7 @@ window.addEventListener("hashchange", openFromHash);
   #top{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .chips{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding:0 16px}
   .chips::after{content:"";flex:none;width:10px}
-  .tab{padding-top:3px;padding-bottom:5px}
+  .tab{padding-top:5px;padding-bottom:2px}
   #sortbar{padding-top:7px}
 }
 </style>
