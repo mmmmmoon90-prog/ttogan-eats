@@ -1577,7 +1577,31 @@ window.addEventListener("hashchange", openFromHash);
   .tab{padding-top:5px;padding-bottom:2px}
   #sortbar{padding-top:7px}
 }
+
+/* 오늘의 추천 접기·펼치기 */
+#today .tt{max-height:140px;transition:max-height .25s ease,opacity .2s ease}
+#today{transition:padding .25s ease}
+#today.fold{padding-top:0!important;padding-bottom:0!important;border-bottom-color:transparent}
+#today.fold .tt{max-height:0;opacity:0;overflow:hidden}
+#today.fold+#storeNote{display:none}
 </style>
+<script>
+/* 오늘의 추천 카드: 목록을 아래로 내리면 위로 접히고, 맨 위로 올리면 다시 펼쳐짐 (2026-12-16) */
+(function(){
+  var L = document.getElementById("list"), T = document.getElementById("today");
+  if (!L || !T) return;
+  var fold = false;
+  function set(v){ if (v === fold) return; fold = v; T.classList.toggle("fold", v); }
+  L.addEventListener("scroll", function(){
+    if (!T.querySelector(".tt")) { set(false); return; }
+    var st = L.scrollTop;
+    if (!fold && st > 40) set(true);
+    else if (fold && st <= 2) set(false);
+  }, {passive: true});
+  T.addEventListener("click", function(){ set(false); });
+  new MutationObserver(function(){ if (L.scrollTop <= 2) set(false); }).observe(T, {childList: true});
+})();
+</script>
 <!-- 홈 화면에 추가 안내 (2026-12-16, 낚시지도와 같은 방식) -->
 <style>
 #a2hs{position:fixed;left:12px;right:12px;bottom:calc(var(--tabh,0px) + 12px + env(safe-area-inset-bottom,0px));z-index:1000;max-width:440px;margin:0 auto;background:var(--panel);color:var(--ink);border-radius:18px;box-shadow:0 12px 40px rgba(10,40,55,.28);padding:16px 16px 12px;transform:translateY(140%);opacity:0;transition:transform .35s ease,opacity .35s ease;font-size:15px;line-height:1.45}
