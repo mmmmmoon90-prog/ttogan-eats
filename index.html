@@ -1543,6 +1543,10 @@ window.addEventListener("hashchange", openFromHash);
 .shop-go{background:var(--accent)}
 .chip{box-shadow:0 2px 8px rgba(30,40,90,.12)}
 /* 여백 통일: 화면 양옆 16, 글자 위아래 같게 (2026-12-16 측정 보정) */
+#today{padding-top:12px!important;padding-bottom:12px!important}
+#today .tt,#today .cur{padding-left:16px;padding-right:16px}
+#today .cur button{padding:5px 12px 7px}
+#today .cur div{position:relative;top:.5px}
 .chip{padding-top:7px;padding-bottom:9px}
 .sort{padding-top:4px;padding-bottom:6px}
 @media (max-width:760px){
@@ -1550,6 +1554,7 @@ window.addEventListener("hashchange", openFromHash);
   .chips{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding:0 16px}
   .chips::after{content:"";flex:none;width:10px}
   .tab{padding-top:3px;padding-bottom:5px}
+  #sortbar{padding-top:7px}
 }
 </style>
 <!-- 홈 화면에 추가 안내 (2026-12-16, 낚시지도와 같은 방식) -->
