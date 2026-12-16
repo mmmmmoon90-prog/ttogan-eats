@@ -1550,6 +1550,19 @@ window.addEventListener("hashchange", openFromHash);
 .tag{box-sizing:border-box;height:21px;line-height:17px;padding:2px 9px}
 .rank{padding-top:2px}
 #dclose{padding:3px 0 0;right:2px}
+/* 요소 사이 간격 (2026-12-16 잉크 기준: 묶음 안 8, 묶음 사이 16) */
+.item .meta{margin-top:-2px}
+.pop h3{margin-bottom:0}
+.pop .sc{margin-top:0}
+.pop .tags{margin-top:7px}
+.pop .acts{margin-top:12px}
+.pop .share{margin-bottom:0}
+.pop .sec>b{margin-bottom:2px}
+.pop .sec>.quote,.pop .sec>.vids{margin-top:4px}
+.pop .sec>.addr{margin-top:2px}
+.pop .mine{margin-top:9px}
+.pop .sec:not(:has(>div)){margin-bottom:-5px}
+.pop .sec:has(>.vids){margin-bottom:-3px}
 /* 여백 통일: 화면 양옆 16, 글자 위아래 같게 (2026-12-16 측정 보정) */
 #today{padding-top:12px!important;padding-bottom:12px!important}
 #today .tt,#today .cur{padding-left:16px;padding-right:16px}
