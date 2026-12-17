@@ -800,7 +800,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:
 .addr{display:flex;gap:8px;align-items:center;color:var(--muted)}
 .addr span{flex:1;min-width:0}
 .addr button{flex:none;border:1px solid var(--line);background:none;border-radius:8px;padding:3px 8px;font-size:12px;cursor:pointer}
-.share{width:100%;margin:4px 0 2px;padding:9px;border-radius:12px;border:1px dashed var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.share{width:100%;margin:14px 0 4px;padding:9px;border-radius:12px;border:1px dashed var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .cpe{display:flex;gap:10px;align-items:center;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none}
 .cpe img{width:52px;height:52px;border-radius:9px;object-fit:cover;flex:none;background:#fff}
 .cpe span{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
@@ -1100,7 +1100,6 @@ function detail(p) {
       <a class="act" href="${esc(L_.naver)}" target="_blank" rel="noopener"><span>🔎</span>네이버</a>
       ${p.phone ? `<a class="act" href="tel:${esc(p.phone)}"><span>📞</span>전화</a>` : `<button class="act" type="button" data-copy><span>📋</span>주소</button>`}
     </div>
-    <button class="share" type="button" data-share>🔗 이 가게 공유하기</button>
     ${cpeHTML(p)}
     ${p.menus ? `<div class="sec"><b>${p.src ? "대표 메뉴" : "많이 말한 메뉴"}</b>🍽 ${esc(p.menus)}</div>` : ""}
     ${p.comment ? `<div class="sec"><b>대표 댓글</b><div class="quote">“${esc(p.comment)}”${p.comment_likes ? ` <small>👍 ${p.comment_likes.toLocaleString()}</small>` : ""}</div></div>` : ""}
@@ -1110,7 +1109,8 @@ function detail(p) {
       <button class="visit${m.visited ? " on" : ""}" type="button">${m.visited ? "✓ 가봤어요" : "가봤어요 체크"}</button>
       <textarea placeholder="메모·후기 (예: 물짜장 진짜 맛있음, 웨이팅 40분)" maxlength="1000"></textarea>
       <div class="saved"></div>
-    </div>`;
+    </div>
+    <button class="share" type="button" data-share>🔗 이 가게 공유하기</button>`;
   el.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(p.address));
   el.querySelector("[data-share]").onclick = () => sharePlace(p);
   const btn = el.querySelector(".visit"), ta = el.querySelector("textarea"), st = el.querySelector(".saved");
@@ -1205,9 +1205,11 @@ function setDet(full) {
   if (!full) $("dbody").scrollTop = 0;
   det.style.setProperty("--doff", (full ? 0 : detPeek) + "px");
 }
+let detPrevSheet = "peek";
 function openDetail(p) {
   track("가게: " + p.name);
   if (!MOBILE) { cluster.zoomToShowLayer(p.marker, () => p.marker.openPopup()); return; }
+  if (!detailOn) detPrevSheet = sheetState;
   select(p);
   $("dbody").innerHTML = ""; $("dbody").appendChild(detail(p)); $("dbody").scrollTop = 0;
   $("dbody").querySelector("h3").onclick = () => setDet(!detFull);
@@ -1222,7 +1224,7 @@ function openDetail(p) {
 }
 function closeDetail() {
   if (!detailOn) return;
-  detailOn = false; det.classList.remove("on"); side.classList.remove("away"); select(null); setSheet("peek");
+  detailOn = false; det.classList.remove("on"); side.classList.remove("away"); select(null); setSheet(detPrevSheet || "peek");
 }
 $("dclose").onclick = () => closeDetail();
 if (MOBILE) {
@@ -1435,14 +1437,28 @@ window.addEventListener("hashchange", openFromHash);
     if (typeof measureTop === "function" && MOBILE && !state.cur && sheetState === "peek") setSheet("peek");
   }
   function drawCur() {
-    box.innerHTML = `<div class="cur"><button type="button" data-x="1">← 전체 보기</button><div><small>${esc(state.cur.label)}</small><b>${esc(state.cur.title)}</b></div></div>`;
+    box.innerHTML = `<div class="cur"><button type="button" data-x="1">← 돌아가기</button><div><small>${esc(state.cur.label)}</small><b>${esc(state.cur.title)}</b></div></div>`;
   }
   box.addEventListener("reset", () => drawCards());
   box.addEventListener("click", e => {
-    if (e.target.closest("[data-x]")) { state.cur = null; drawCards(); render(true); if (MOBILE) setSheet("peek"); return; }
+    if (e.target.closest("[data-x]")) {
+      /* 카드 누르기 바로 전 화면(탭·필터·검색·지도 위치·목록 판·스크롤)으로 되돌림 (2026-12-17) */
+      const pv = state.prev; state.cur = null; state.prev = null; drawCards();
+      if (!pv) { render(true); if (MOBILE) setSheet("peek"); return; }
+      state.tab = pv.tab; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.t === state.tab));
+      state.cat = pv.cat; state.min = pv.min;
+      document.querySelectorAll('.chip[data-g="cat"]').forEach(x => x.classList.toggle("on", x.dataset.v === state.cat));
+      document.querySelectorAll('.chip[data-g="min"]').forEach(x => x.classList.toggle("on", +x.dataset.v === state.min));
+      $("q").value = pv.q; $("qx").hidden = !pv.q; $("region").value = pv.region;
+      render(false); map.setView(pv.center, pv.zoom, {animate: false});
+      if (MOBILE) setSheet(pv.sheet);
+      requestAnimationFrame(() => { $("list").scrollTop = pv.scroll; });
+      return;
+    }
     const b = e.target.closest(".tc"); if (!b) return;
     const c = cards[+b.dataset.i]; if (!c) return;
     track("오늘의 추천: " + c.label + " / " + c.title);
+    if (!state.cur) state.prev = {tab: state.tab, cat: state.cat, min: state.min, q: $("q").value, region: $("region").value, sheet: sheetState, center: map.getCenter(), zoom: map.getZoom(), scroll: $("list").scrollTop};
     state.cur = {label: c.label, title: c.title, ids: new Set(c.items.map(p => p.id)), order: c.items.map(p => p.id)};
     state.tab = "all"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.t === "all"));
     state.cat = null; state.min = 1; document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
