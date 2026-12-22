@@ -898,6 +898,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:
     <div id="today"></div>
     <div class="note" id="storeNote" hidden></div>
     <div id="list"></div>
+    <button id="locate" type="button" aria-label="내 위치로 이동" title="내 위치로 이동"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
   </aside>
   <div id="map"></div>
   <nav id="tabs" aria-label="보기">
@@ -1068,8 +1069,27 @@ document.addEventListener("click", e => {
   const a = e.target.closest("a.shop, a.cpe");
   if (a) { const b = a.querySelector("b"); track((a.classList.contains("shop") ? "택배탭: " : "가게 택배: ") + (b ? b.textContent : a.textContent).trim().slice(0, 50)); return; }
   const tb = e.target.closest(".tab[data-t]"); if (tb) { track("탭: " + tb.textContent.trim()); return; }
-  if (e.target.closest("[data-share]")) track("공유 버튼");
+  if (e.target.closest("[data-share]")) { track("공유 버튼"); return; }
+  if (e.target.closest("#locate")) track("내 위치");
 }, true);
+// ---------- 내 위치로 이동 (2026-12-22) ----------
+let meMarker = null;
+$("locate").onclick = () => {
+  if (!navigator.geolocation) { toast("이 브라우저는 위치를 지원하지 않아요"); return; }
+  const btn = $("locate"); if (btn.classList.contains("busy")) return; btn.classList.add("busy");
+  navigator.geolocation.getCurrentPosition(p => {
+    btn.classList.remove("busy"); btn.classList.add("on");
+    const ll = [p.coords.latitude, p.coords.longitude];
+    if (!meMarker) meMarker = L.marker(ll, {icon: L.divIcon({className: "", html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9]}), interactive: false, zIndexOffset: 1000}).addTo(map);
+    else meMarker.setLatLng(ll);
+    if (detailOn) closeDetail();
+    if (MOBILE) setSheet("peek");
+    map.setView(ll, 15, {animate: true});
+  }, err => {
+    btn.classList.remove("busy");
+    toast(err.code === 1 ? "위치 권한이 꺼져 있어요. 브라우저 설정에서 허용해 주세요" : "위치를 찾지 못했어요. 잠시 후 다시 시도해 주세요");
+  }, {enableHighAccuracy: false, timeout: 10000, maximumAge: 300000});
+};
 window.addEventListener("load", () => { try { const f = new URLSearchParams(location.search).get("from"); if (f) setTimeout(() => track("유입: " + f.slice(0, 30)), 1500); } catch (e) {} });
 function cpeHTML(p) {
   const ps = CPE[p.key];
@@ -1600,6 +1620,12 @@ window.addEventListener("hashchange", openFromHash);
 #today.fold{padding-top:0!important;padding-bottom:0!important;border-bottom-color:transparent}
 #today.fold .tt{max-height:0;opacity:0;overflow:hidden}
 #today.fold+#storeNote{display:none}
+/* 내 위치로 이동 (2026-12-22) */
+#locate{position:fixed;right:18px;bottom:calc(34px + var(--safe-b));z-index:6;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);box-shadow:var(--shadow);cursor:pointer;display:grid;place-items:center;padding:0}
+#locate.on{color:var(--accent);border-color:var(--accent)}
+#locate.busy{opacity:.6}
+.me{width:18px;height:18px;border-radius:50%;background:#2b7cff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(43,124,255,.25)}
+@media (max-width:760px){#locate{position:absolute;right:12px;top:-60px;bottom:auto;width:48px;height:48px}}
 </style>
 <script>
 /* 오늘의 추천 카드: 목록을 아래로 내리면 위로 접히고, 맨 위로 올리면 다시 펼쳐짐 (2026-12-16) */
