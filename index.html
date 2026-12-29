@@ -853,7 +853,6 @@ h1 .h1s{font-size:13px;font-weight:400;color:var(--muted);letter-spacing:-.01em;
 .row>span{flex:1;min-width:0;padding:6px 0}
 .row button{flex:none;font-size:13px;color:var(--muted);min-height:44px;padding-left:10px}
 .row a,.leaflet-container .row a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.vids{display:flex;flex-wrap:wrap;column-gap:18px;padding:0!important}
 .mine{padding:4px 0 2px}
 .visit{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
 .visit i{width:22px;height:22px;border-radius:50%;border:1.6px solid var(--muted);display:grid;place-items:center;color:transparent;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
@@ -1244,7 +1243,6 @@ async function sharePlace(p) {
 }
 function detail(p) {
   const m = mineOf(p), L_ = links(p);
-  const vids = (p.videos || []).map((v, i) => `<a href="${esc(v)}" target="_blank" rel="noopener">영상${p.videos.length > 1 ? " " + (i + 1) : " 보기"}</a>`).join("");
   const el = document.createElement("div"), said = clean(p.comment), note = noteOf(p);
   const src = p.src === "threads" ? "쓰레드 토박이 제보" : p.src ? "직접 조사" : "";
   el.className = "pop";
@@ -1260,7 +1258,6 @@ function detail(p) {
     <div class="rows">
       <div class="row"><em>주소</em><span>${esc(p.address)}</span><button type="button" data-copy>복사</button></div>
       ${p.phone ? `<div class="row"><em>전화</em><span><a href="tel:${esc(p.phone)}">${esc(p.phone)}</a></span></div>` : ""}
-      ${vids ? `<div class="row"><em>영상</em><span class="vids">${vids}</span></div>` : ""}
     </div>
     <div class="mine">
       <button class="visit${m.visited ? " on" : ""}" type="button" aria-pressed="${!!m.visited}"><i>${CHECK}</i>가봤어요</button>
